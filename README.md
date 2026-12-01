@@ -270,51 +270,7 @@ Por requisito expreso de diseño del sistema, **no existe autenticación, cuenta
 - El código de productor actúa únicamente como identificador operativo y barrera mínima de comodidad, **no como medida de seguridad fuerte**.
 - **Cómo cerrarla en producción**: incorporar colecciones de autenticación (`auth`) con tokens firmados (JWT) en PocketBase y **control de acceso basado en roles (RBAC)** en las reglas de API y hooks (`@request.auth.rol = 'operador'`, `'calidad'`, `'almacen'`, `'caja'` para operaciones del centro, y `@request.auth.id = productor` para restringir a cada productor exclusivamente a la lectura de sus propios registros y al anuncio/cancelación de sus propios lotes).
 
----
 
-## 6. Guía Rápida de Equivalencias para Programadores Java
-
-Si vienes de programar en **Java**, esta tabla te permite leer todo el código del repositorio de inmediato:
-
-| Concepto en Java | Equivalente en JavaScript / React (`web\`) | Equivalente en Dart / Flutter (`mobile\`) |
-| :--- | :--- | :--- |
-| `final Tipo x = ...;` | `const x = ...;` | `final x = ...;` |
-| `Tipo x = ...;` (mutable) | `let x = ...;` | `var x = ...;` o `String x = ...;` |
-| `Optional<String>` / `@Nullable` | Valor que puede ser `null` o `undefined` | `String?` (nullable verificado por compilador) |
-| Expresión lambda `(a) -> a * 2` | `(a) => a * 2` | `(a) => a * 2` |
-| `CompletableFuture<T>` | `Promise` con `async / await` | `Future<T>` con `async / await` |
-| `public static void main(...)` | `web\src\main.jsx` (`createRoot(...).render(<App />)`) | `mobile\lib\main.dart` (`void main() => runApp(...)`) |
-| `JPanel` + `repaint()` automático | Componente funcional React + `useState(...)` | `StatefulWidget` + `setState(() { ... })` |
-| `java.util.prefs.Preferences` | `window.localStorage` | Paquete `shared_preferences` |
-| `@Transactional` + `@PrePersist` (Spring) | `e.app.runInTransaction((txApp) => { ... })` en `pb_hooks\main.pb.js` | *(Ejecutado en el servidor PocketBase)* |
-
-
----
-
-## 7. Subir el Repositorio a GitHub con Historial de Commits (Windows)
-
-El enunciado exige **un único repositorio** con `backend\`, `web\` y `mobile\`, un historial de commits que refleje el avance y **ningún `.zip` ni `.rar`**. Desde PowerShell, en la carpeta raíz `examen_final\`:
-
-1. Crea un repositorio **vacío** en https://github.com/new (sin README ni .gitignore).
-2. Inicializa Git y haz commits por etapas, no uno solo:
-   ```powershell
-   git init
-   git branch -M main
-   git add README.md .gitignore
-   git commit -m "Estructura inicial y README"
-   git add backend
-   git commit -m "Backend: esquema, reglas de API, hooks y datos de prueba"
-   git add web
-   git commit -m "Panel web React + Vite"
-   git add mobile
-   git commit -m "App movil Flutter para productores"
-   ```
-3. Conecta y sube (reemplaza `TU_USUARIO`):
-   ```powershell
-   git remote add origin https://github.com/TU_USUARIO/examen_final.git
-   git push -u origin main
-   ```
-4. Comprueba en GitHub que `backend\pb_data\data.db` **sí** se subió y que **no** aparecen `node_modules\`, `build\` ni `.dart_tool\`.
 
 > El APK (`app-release.apk`) no se sube al repositorio, porque `build\` está ignorado. Si te piden entregarlo, adjúntalo en un **Release** de GitHub (pestaña *Releases → Draft a new release → arrastrar el .apk*).
 

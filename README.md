@@ -318,34 +318,4 @@ El enunciado exige **un único repositorio** con `backend\`, `web\` y `mobile\`,
 
 > El APK (`app-release.apk`) no se sube al repositorio, porque `build\` está ignorado. Si te piden entregarlo, adjúntalo en un **Release** de GitHub (pestaña *Releases → Draft a new release → arrastrar el .apk*).
 
----
 
-## 8. Checklist de Verificación contra el Enunciado
-
-| # | Requisito | Dónde se cumple |
-| :--- | :--- | :--- |
-| 0 | Comandos y rutas para Windows (`pocketbase.exe`, PowerShell/CMD, `npm.cmd`, `Set-ExecutionPolicy`, `EAI_AGAIN`) | README secciones 3 y 4 |
-| 0 | Explicaciones para programador Java | Comentarios "EXPLICACIÓN PARA PROGRAMADORES JAVA" en cada archivo + sección 6 |
-| 1 | Tres piezas que solo se comunican vía el servidor, sin autenticación | `backend\`, `web\`, `mobile\`; reglas de API públicas + hooks |
-| 2 | PocketBase con `pb_migrations\`, `pb_hooks\` y `pb_data\` versionado | `backend\` + `backend\.gitignore` |
-| 2 | React + Vite + SDK `pocketbase`, sin librerías extra | `web\package.json` (solo react, react-dom, pocketbase) |
-| 2 | Flutter + SDK `pocketbase` Dart, Application ID | `mobile\pubspec.yaml`, `android\app\build.gradle`, sección 1 |
-| 3 | Paleta nude/mate/pastel, modo claro/oscuro guardado | `web\src\styles\theme.css` (`:root` / `[data-theme="dark"]`, localStorage); `mobile\lib\theme\app_theme.dart` + `main.dart` (`ThemeMode`), preferencia guardada en `cache_service.dart` (shared_preferences) |
-| 3 | Móvil compacto: `ListView.builder` / `SliverList`, padding 8–12 px | `mis_lotes_tab.dart` (`ListView.builder`), `mi_cuenta_tab.dart` (`CustomScrollView` + `SliverList`), `precios_tab.dart` |
-| 4 | Colecciones y campos con nombres exactos | `pb_migrations\1732838400_create_agroacopio_schema.js` |
-| 5 | Máquina de estados (solo las 5 transiciones; estados finales inmóviles) | `main.pb.js` → `transicionesPermitidas` |
-| 6.1 | Ninguna petición se salta etapas | `onRecordUpdateRequest` de `lotes` |
-| 6.2 | Eventos escritos por el servidor en la misma transacción; API bloqueada | `registrarEventoServidor` + `createRule/updateRule/deleteRule = null` + hooks que lanzan `ForbiddenError` |
-| 6.3 | Existencias con despachos simultáneos | Bloqueo SQLite por producto + `calcularExistenciaLote` dentro de la transacción |
-| 6.4 | FIFO por vencimiento y no despachar vencidos | Hook de `despachos` (regla 2 y regla 4) |
-| 6.5 | Pagos ≤ saldo, simultáneos, inmutables | Bloqueo por productor + `calcularCuentaProductor`; `updateRule/deleteRule = null` |
-| 6.6 | Pesos, calidad y precio congelados | `verificarPesajeCongelado` y transición `en_control → aceptado` |
-| 6.7 | Códigos `PROD-XXXX` / `LOTE-XXXX` generados por el servidor, no fijables | `generarSiguienteCodigo` + validaciones de `codigo` |
-| 6.8 | Coherencia entre pantallas | Ningún valor calculado se guarda; tiempo real en web y móvil |
-| 7 | Fórmulas (peso neto, factor A/B/C, valor, vencimiento, existencia, saldo) | `reglas_centro.js`, `web\src\utils\calculos.js`, `mobile\lib\utils\calculos.dart` (mismas fórmulas) |
-| 7 | Teléfono único de 8 dígitos | Patrón + índice único + hook |
-| 7 | No borrar historial ni registros con asociaciones | Hooks `onRecordDeleteRequest` |
-| 8 | Funciones del panel web (registro, catálogo, lotes, pesaje, control, inventario FIFO, despachos, cuentas, pagos, historiales, dashboard, tiempo real) | `web\src\components\*.jsx`, `App.jsx` (`subscribe`) |
-| 9 | Funciones de la app (código guardado, anunciar con 3 fotos, lista filtrable, detalle con línea de tiempo, cancelar, cuenta, precios, tiempo real, modo sin conexión con aviso y acciones deshabilitadas) | `mobile\lib\screens\*.dart`, `cache_service.dart`, `pb_service.dart` |
-| 10 | Datos de prueba completos y relativos a hoy | `1732838401_seed_datos_prueba.js` + ajuste automático `onServe` (Paso 1, punto 7) |
-| 11 | README, `.gitignore` por carpeta, APK release con instrucciones | Este README (secciones 3, 4 y 7) |
